@@ -8,11 +8,11 @@ export function Footer() {
       <div className="container mx-auto">
         <div className="mt-16 flex flex-wrap items-center justify-center gap-y-4 border-t border-gray-200 dark:border-gray-700 py-6 md:justify-between">
           <Typography className="text-center font-normal !text-gray-700 dark:!text-gray-300">
-            &copy; {CURRENT_YEAR} Siddi Reddy Kedharnath Reddy. All rights reserved.
+            &copy; {CURRENT_YEAR} <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent font-bold">KEDHAR</span>. All rights reserved.
           </Typography>
           <div className="flex gap-4 items-center">
             <a 
-              href="https://www.linkedin.com/in/kedharnath-reddy-2524b124a/" 
+              href="https://www.linkedin.com/in/kedharnath-reddy-siddi-reddy-2524b124a/" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
@@ -22,8 +22,18 @@ export function Footer() {
               </IconButton>
             </a>
             <a 
-              href="https://github.com/KedharReddy3237" 
+              href="https://www.instagram.com/kedharreddy_/?utm_source=ig_web_button_share_sheet" 
               target="_blank" 
+              rel="noopener noreferrer"
+              className="text-gray-700 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
+            >
+              <IconButton variant="text" color="gray" className="dark:text-white">
+                <i className="fa-brands fa-instagram text-lg" />
+              </IconButton>
+            </a>
+            <a 
+              href="https://github.com/KedharReddy3237" 
+              target="_blank"
               rel="noopener noreferrer"
               className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             >

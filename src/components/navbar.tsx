@@ -46,10 +46,10 @@ export function Navbar() {
       <div className="container mx-auto flex items-center justify-between">
         <Typography 
           color="blue-gray" 
-          className="text-lg font-bold dark:text-white cursor-pointer"
+          className="text-2xl font-bold dark:text-white cursor-pointer"
           onClick={() => scrollToSection("hero")}
         >
-          Siddi Reddy Kedharnath Reddy
+          <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">KEDHAR</span>
         </Typography>
         <ul className="ml-10 hidden items-center gap-8 lg:flex">
           <li>

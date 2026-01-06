@@ -60,9 +60,14 @@ export function ContactForm() {
                 </Typography>
               </div>
               <div className="flex items-center gap-5">
-                <a href="https://www.linkedin.com/in/kedharnath-reddy-2524b124a/" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.linkedin.com/in/kedharnath-reddy-siddi-reddy-2524b124a/" target="_blank" rel="noopener noreferrer">
                   <IconButton variant="text" color="white">
                     <i className="fa-brands fa-linkedin text-lg" />
+                  </IconButton>
+                </a>
+                <a href="https://www.instagram.com/kedharreddy_/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer">
+                  <IconButton variant="text" color="white">
+                    <i className="fa-brands fa-instagram text-lg" />
                   </IconButton>
                 </a>
                 <a href="https://github.com/KedharReddy3237" target="_blank" rel="noopener noreferrer">
