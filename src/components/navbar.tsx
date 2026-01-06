@@ -15,7 +15,6 @@ import {
 } from "@heroicons/react/24/solid";
 import { useTheme } from "@/contexts/theme-context";
 
-
 export function Navbar() {
   const [open, setOpen] = React.useState(false);
   const { theme, toggleTheme } = useTheme();
@@ -37,78 +36,48 @@ export function Navbar() {
     }
   };
 
+  const handleNavClick =
+    (id: string) =>
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      e.preventDefault();
+      scrollToSection(id);
+    };
+
   return (
-    <MTNavbar 
-      shadow={false} 
-      fullWidth 
+    <MTNavbar
+      shadow={false}
+      fullWidth
       className="border-0 sticky top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 transition-colors duration-300"
     >
       <div className="container mx-auto flex items-center justify-between">
-        <Typography 
-          color="blue-gray" 
+        <Typography
+          color="blue-gray"
           className="text-2xl font-bold dark:text-white cursor-pointer"
           onClick={() => scrollToSection("hero")}
         >
-          <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">KEDHAR</span>
+          <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            KEDHAR
+          </span>
         </Typography>
+
+        {/* Desktop Menu */}
         <ul className="ml-10 hidden items-center gap-8 lg:flex">
-          <li>
-            <Typography
-              as="a"
-              href="#skills"
-              variant="paragraph"
-              className="font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("skills");
-              }}
-            >
-              Skills
-            </Typography>
-          </li>
-          <li>
-            <Typography
-              as="a"
-              href="#projects"
-              variant="paragraph"
-              className="font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("projects");
-              }}
-            >
-              Projects
-            </Typography>
-          </li>
-          <li>
-            <Typography
-              as="a"
-              href="#resume"
-              variant="paragraph"
-              className="font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("resume");
-              }}
-            >
-              Resume
-            </Typography>
-          </li>
-          <li>
-            <Typography
-              as="a"
-              href="#contact"
-              variant="paragraph"
-              className="font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("contact");
-              }}
-            >
-              Contact
-            </Typography>
-          </li>
+          {["skills", "projects", "resume", "contact"].map((item) => (
+            <li key={item}>
+              <Typography
+                as="a"
+                href={`#${item}`}
+                variant="paragraph"
+                className="font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
+                onClick={handleNavClick(item)}
+              >
+                {item.charAt(0).toUpperCase() + item.slice(1)}
+              </Typography>
+            </li>
+          ))}
         </ul>
+
+        {/* Desktop Theme Toggle */}
         <div className="hidden items-center gap-4 lg:flex">
           <IconButton
             variant="text"
@@ -124,6 +93,8 @@ export function Navbar() {
             )}
           </IconButton>
         </div>
+
+        {/* Mobile Controls */}
         <div className="flex items-center gap-2 lg:hidden">
           <IconButton
             variant="text"
@@ -152,65 +123,24 @@ export function Navbar() {
           </IconButton>
         </div>
       </div>
+
+      {/* Mobile Menu */}
       <Collapse open={open}>
         <div className="container mx-auto mt-3 border-t border-gray-200 dark:border-gray-800 px-2 pt-4">
           <ul className="flex flex-col gap-4">
-            <li>
-              <Typography
-                as="a"
-                href="#skills"
-                variant="paragraph"
-                className="font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection("skills");
-                }}
-              >
-                Skills
-              </Typography>
-            </li>
-            <li>
-              <Typography
-                as="a"
-                href="#projects"
-                variant="paragraph"
-                className="font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection("projects");
-                }}
-              >
-                Projects
-              </Typography>
-            </li>
-            <li>
-              <Typography
-                as="a"
-                href="#resume"
-                variant="paragraph"
-                className="font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection("resume");
-                }}
-              >
-                Resume
-              </Typography>
-            </li>
-            <li>
-              <Typography
-                as="a"
-                href="#contact"
-                variant="paragraph"
-                className="font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection("contact");
-                }}
-              >
-                Contact
-              </Typography>
-            </li>
+            {["skills", "projects", "resume", "contact"].map((item) => (
+              <li key={item}>
+                <Typography
+                  as="a"
+                  href={`#${item}`}
+                  variant="paragraph"
+                  className="font-medium text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
+                  onClick={handleNavClick(item)}
+                >
+                  {item.charAt(0).toUpperCase() + item.slice(1)}
+                </Typography>
+              </li>
+            ))}
           </ul>
         </div>
       </Collapse>
